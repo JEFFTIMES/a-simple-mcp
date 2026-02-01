@@ -1,5 +1,6 @@
 import asyncio
 import os
+import pprint
 import sys
 
 import httpx
@@ -84,7 +85,7 @@ async def main():
             async with ClientSession(read_stream, write_stream) as session:
                 initialize_result = await session.initialize()
                 print("\nInitialize result:")
-                print(initialize_result)
+                pprint.pprint(initialize_result)
 
                 tools_result = await session.list_tools()
                 resources_result = await session.list_resources()
